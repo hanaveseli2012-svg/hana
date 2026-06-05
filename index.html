@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HANA - Beauty Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF69B4;
+            --secondary: #FFB6C1;
+            --accent: #FFD700;
+            --background: #FFF5F8;
+            --text: #2D2D2D;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 105, 180, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FF69B4, #FF1493, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-icon span {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background: var(--accent);
+            color: var(--text);
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: 700;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #FFF5F8 0%, #FFE4EC 50%, #FFD4E5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.2) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(60px, 15vw, 180px);
+            font-weight: 900;
+            background: linear-gradient(135deg, #FF69B4 0%, #FF1493 25%, #FF69B4 50%, #FFD700 75%, #FF1493 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite, title-glow 2s ease-in-out infinite alternate;
+            text-shadow: none;
+            letter-spacing: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes title-glow {
+            0% { filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.5)); }
+            100% { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-top: 1rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fade-in-up 1s ease 0.5s both;
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-cta {
+            margin-top: 2.5rem;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fade-in-up 1s ease 1s both;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s ease infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 20px;
+            height: 20px;
+            border-bottom: 3px solid var(--primary);
+            border-right: 3px solid var(--primary);
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 700;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '✨';
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Brands Section */
+        .brands {
+            background: var(--white);
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand-card {
+            background: linear-gradient(135deg, #FFF5F8 0%, #FFE4EC 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+        }
+
+        .brand-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.2);
+        }
+
+        .brand-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .brand-btn {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--primary), #FF1493);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .brand-btn:hover {
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Products Section */
+        .products {
+            background: linear-gradient(180deg, var(--background) 0%, var(--white) 100%);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.2);
+        }
+
+        .product-image {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image.rare { background: linear-gradient(135deg, #FFE4EC, #FFD4E5); }
+        .product-image.fenty { background: linear-gradient(135deg, #E8D4C4, #D4A574); }
+        .product-image.sol { background: linear-gradient(135deg, #FFF0E5, #FFE4CC); }
+
+        .product-image::after {
+            content: '💄';
+            font-size: 5rem;
+            opacity: 0.8;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-brand {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-price::after {
+            content: ' ALL';
+            font-size: 0.9rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--primary), #FF1493);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        /* Gift Bags Section */
+        .gift-bags {
+            background: linear-gradient(135deg, #FFF5F8 0%, #FFE4EC 50%, #FFD4E5 100%);
+            position: relative;
+        }
+
+        .gift-bags::before {
+            content: '🎁';
+            position: absolute;
+            font-size: 5rem;
+            top: 20px;
+            left: 5%;
+            opacity: 0.2;
+        }
+
+        .gift-bags::after {
+            content: '🎀';
+            position: absolute;
+            font-size: 4rem;
+            bottom: 20px;
+            right: 5%;
+            opacity: 0.2;
+        }
+
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gift-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            border: 3px solid var(--secondary);
+        }
+
+        .gift-card:hover {
+            transform: scale(1.03);
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+        }
+
+        .gift-ribbon {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--primary), #FF1493);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .gift-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .gift-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .gift-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .gift-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .gift-price::after {
+            content: ' ALL';
+            font-size: 1rem;
+        }
+
+        .customize-tag {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--accent);
+            color: var(--text);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--text);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact .section-title {
+            color: var(--white);
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            margin: 2rem 0;
+        }
+
+        .contact-info p {
+            margin: 0.8rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-info span {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer {
+            background: #1a1a1a;
+            color: #888;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 105, 180, 0.98);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                padding: 0 1rem;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .brands-grid,
+            .products-grid,
+            .gift-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">HANA</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#brands">Markat</a></li>
+            <li><a href="#products">Produktet</a></li>
+            <li><a href="#gifts">Çantat e Dhuratave</a></li>
+            <li><a href="#contact">Kontakti</a></li>
+        </ul>
+        <div class="cart-icon">
+            🛒
+            <span>0</span>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" id="closeMenu">&times;</span>
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#brands" class="mobile-link">Markat</a>
+        <a href="#products" class="mobile-link">Produktet</a>
+        <a href="#gifts" class="mobile-link">Çantat e Dhuratave</a>
+        <a href="#contact" class="mobile-link">Kontakti</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1 class="hero-title">HANA</h1>
+        <p class="hero-subtitle">Dyqani yt për bukurinë</p>
+        <a href="#products" class="hero-cta">Shiko Produktet</a>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands" id="brands">
+        <h2 class="section-title">Markat tona</h2>
+        <div class="brands-grid">
+            <div class="brand-card fade-in">
+                <h3>Rare Beauty</h3>
+                <p>Bukuri me natyralitet - Produkte cilësore që theksojnë bukurinë tuaj natyrale</p>
+                <button class="brand-btn">Shiko Produktet</button>
+            </div>
+            <div class="brand-card fade-in">
+                <h3>Fenty Beauty</h3>
+                <p>Bukuri për të gjithë - Gamë e gjerë shades për çdo lëkurë</p>
+                <button class="brand-btn">Shiko Produktet</button>
+            </div>
+            <div class="brand-card fade-in">
+                <h3>Sol de Janeiro</h3>
+                <p>Ndjehu si në Brazil - Produkte luksoze për lëkurë të shkëlqyer</p>
+                <button class="brand-btn">Shiko Produktet</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2 class="section-title">Produktet tona</h2>
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image rare"></div>
+                <div class="product-info">
+                    <span class="product-brand">Rare Beauty</span>
+                    <h3 class="product-name">Soft Pinch Liquid Blush</h3>
+                    <span class="product-price">2.500</span>
+                    <button class="add-to-cart">Shto në Shportë</button>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image fenty"></div>
+                <div class="product-info">
+                    <span class="product-brand">Fenty Beauty</span>
+                    <h3 class="product-name">Pro Filt'r Foundation</h3>
+                    <span class="product-price">3.800</span>
+                    <button class="add-to-cart">Shto në Shportë</button>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image sol"></div>
+                <div class="product-info">
+                    <span class="product-brand">Sol de Janeiro</span>
+                    <h3 class="product-name">Bum Bum Cream</h3>
+                    <span class="product-price">4.200</span>
+                    <button class="add-to-cart">Shto në Shportë</button>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image rare"></div>
+                <div class="product-info">
+                    <span class="product-brand">Rare Beauty</span>
+                    <h3 class="product-name">Lip Oil - Cherry</h3>
+                    <span class="product-price">1.900</span>
+                    <button class="add-to-cart">Shto në Shportë</button>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image fenty"></div>
+                <div class="product-info">
+                    <span class="product-brand">Fenty Beauty</span>
+                    <h3 class="product-name">Gloss Bomb Heat</h3>
+                    <span class="product-price">2.200</span>
+                    <button class="add-to-cart">Shto në Shportë</button>
+                </div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image sol"></div>
+                <div class="product-info">
+                    <span class="product-brand">Sol de Janeiro</span>
+                    <h3 class="product-name">Soleil Bronze Trio</h3>
+                    <span class="product-price">3.500</span>
+                    <button class="add-to-cart">Shto në Shportë</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Bags Section -->
+    <section class="gift-bags" id="gifts">
+        <h2 class="section-title">Çantat e Dhuratave</h2>
+        <div class="gift-grid">
+            <div class="gift-card fade-in">
+                <span class="gift-ribbon">Më e shitura</span>
+                <div class="gift-icon">💝</div>
+                <h3>Çanta e Bukurisë</h3>
+                <p>Përfshin: Lip Gloss, Blush dhe Lip Oil - Zgjedhni nuancat tuaja të preferuara!</p>
+                <span class="gift-price">5.900</span>
+                <span class="customize-tag">✨ Personalizohet</span>
+            </div>
+            <div class="gift-card fade-in">
+                <span class="gift-ribbon">Premium</span>
+                <div class="gift-icon">👑</div>
+                <h3>Çanta Deluxe</h3>
+                <p>Përfshin: Foundation, Bronzer dhe Gloss - Seti komplet për look të plotë</p>
+                <span class="gift-price">9.500</span>
+                <span class="customize-tag">✨ Personalizohet</span>
+            </div>
+            <div class="gift-card fade-in">
+                <span class="gift-ribbon">e Re</span>
+                <div class="gift-icon">🌟</div>
+                <h3>Çanta e Natyrës</h3>
+                <p>Përfshin: Krem trupi, Body Glow dhe Lip Oil - Për një rutine relaksuese</p>
+                <span class="gift-price">7.200</span>
+                <span class="customize-tag">✨ Personalizohet</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Kontakti</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <p><span>📍</span> Rruga e Dëshmorëve, Tiranë, Shqipëri</p>
+                <p><span>📞</span> +355 69 123 4567</p>
+                <p><span>✉️</span> info@hanabeauty.al</p>
+                <p><span>🕐</span> E Hënë - E Shtunë: 09:00 - 20:00</p>
+            </div>
+            <div class="social-links">
+                <a href="#">📸</a>
+                <a href="#">📘</a>
+                <a href="#">🎵</a>
+                <a href="#">🐦</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 HANA Beauty Shop. Të gjitha të drejtat e rezervuara.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add to cart functionality
+        const cartCount = document.querySelector('.cart-icon span');
+        let count = 0;
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', function() {
+                count++;
+                cartCount.textContent = count;
+                this.textContent = '✓ U Shtua!';
+                this.style.background = '#4CAF50';
+
+                setTimeout(() => {
+                    this.textContent = 'Shto në Shportë';
+                    this.style.background = '';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
